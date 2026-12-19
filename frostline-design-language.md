@@ -1,6 +1,6 @@
 # Frostline design language
 
-Frostline is a glass design language: translucent dark panels with real backdrop blur, floating over a pixel-art snowy sunset. It was built for T3 Code and is the visual reference for the rest of the desktop.
+Frostline is a glass design language: translucent dark panels with real backdrop blur, over a pixel-art snowy sunset. It was built for T3 Code and is the visual reference for the rest of the desktop.
 
 Sources, in the T3 Code theme directory (`~/.t3/userdata/themes/`):
 - `frostline-src/build.py`: the structured spec (tokens, reset, surfaces, components, normalisation). Authoritative for every value below.

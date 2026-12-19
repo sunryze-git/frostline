@@ -15,7 +15,7 @@ Run from `build/`, in this order (each is idempotent):
 
 `stylegallery/` is a Qt Widgets program that renders every control with a given style (`gallery -style kvantum out.png`), and `preview.py` composites a grab over the blurred wallpaper. Use them to check style work by pixels.
 
-## What is installed where
+## Installed files and locations
 - `~/.local/share/color-schemes/Frostline.colors`, `~/.local/share/plasma/desktoptheme/Frostline`, `~/.local/share/plasma/look-and-feel/org.frostline.theme`, `~/.local/share/wallpapers/Frostline`
 - `~/.config/Kvantum/Frostline` (selected in `~/.config/Kvantum/kvantum.kvconfig`)
 - Klassy window decoration settings in `~/.config/klassy/klassyrc`; blur in `~/.config/kwinrc` (`[Effect-better-blur-dx]`)

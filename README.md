@@ -6,7 +6,7 @@
 
 </div>
 
-Frostline is a dark glass design language: translucent blue-black panels with real backdrop blur, floating over a fixed pixel-art snowy sunset. It started as a theme for T3 Code and was ported to KDE Plasma so the whole desktop looks the same. The cold, blue-grey interface sits against a warm sunset, and ice blue `#7fb4d8` is the only saturated UI color.
+Frostline is a dark glass design language: translucent blue-black panels with real backdrop blur, over a fixed pixel-art snowy sunset. It started as a theme for T3 Code and was ported to KDE Plasma so the whole desktop looks the same. The cold, blue-grey interface sits against a warm sunset, and ice blue `#7fb4d8` is the only saturated UI color.
 
 ## Install
 
@@ -32,7 +32,7 @@ All blurred tiers use `blur(22px) saturate(1.35)`, a 1px edge and an inset top h
 
 One state policy applies to every list item. Radii come from a closed scale: 0 for frames, 4px for cards, 3px for controls, 2px for the smallest parts.
 
-## Rules in one list
+## Rules
 
 1. Glass, not flat. Every surface is a translucent tint over blurred wallpaper.
 2. One blur per stack. Nested surfaces get no blur.
@@ -54,4 +54,4 @@ The reasoning, the T3 Code and KDE implementations, and a review checklist are i
 | `docs/` | Design guidelines, KDE setup, plans, and the [GitHub Pages site](https://sunryze-git.github.io/frostline/) |
 | `frostline-design-language.md` | The spec: palette, tiers, states, type, wallpaper |
 
-The images above are generated, not drawn. Each one embeds the wallpaper and its own font subsets, and draws the glass the way the theme defines it. Regenerate them with `python3 -I build/build_repo_art.py`.
+A script generates the images above. Each one embeds the wallpaper and its own font subsets, and draws the glass the way the theme defines it. Regenerate them with `python3 -I build/build_repo_art.py`.

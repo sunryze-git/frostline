@@ -1,15 +1,15 @@
 # Frostline design guidelines
 
-Frostline is a dark glass theme: translucent blue-black panels with real backdrop blur, floating over a fixed pixel-art snowy sunset. It was designed for T3 Code first. The KDE port exists to make the rest of the desktop look identical to it.
+Frostline is a dark glass theme: translucent blue-black panels with real backdrop blur, over a fixed pixel-art snowy sunset. It was designed for T3 Code first. The KDE port exists to make the rest of the desktop look identical to it.
 
 This document is the working guide: what the theme is, the rules that must not be broken, how each target implements them, and how to check a change. The values themselves live in [frostline-design-language.md](../frostline-design-language.md) (the spec) and in `build/tokens.py` (the KDE copy of the same numbers). When this guide and the spec disagree, the spec wins and this guide has a bug.
 
 ## 1. Intent
 
-- **Cold chrome over a warm scene.** The wallpaper is amber, magenta and violet. Every UI surface is blue-grey. The ice-blue accent `#7fb4d8` is the only saturated UI color, so it reads as the one thing that means "selected, focused, active".
+- **Cold chrome over a warm scene.** The wallpaper is amber, magenta and violet. Every UI surface is blue-grey. The ice-blue accent `#7fb4d8` is the only saturated UI color, so it always means selected, focused or active.
 - **Glass, not flat.** A surface is a tint laid over a blurred wallpaper. An opaque panel is a defect.
-- **Identical everywhere.** The owner's standard for the KDE port is that it looks the same as T3 Code, including margins and spacing, not just colors. A rule applies to a whole class of surface. Patching one spot is not an accepted fix.
-- **Quiet, precise, small.** Flat 3px and 4px corners, hairline edges, no shadows, no decoration that doesn't carry state.
+- **Identical everywhere.** The KDE port has to look the same as T3 Code, down to margins and spacing, not only colors. A rule applies to a whole class of surface, so fixing a single spot is not acceptable.
+- **Plain.** Flat 3px and 4px corners, hairline edges, no shadows, and nothing decorative that doesn't carry state.
 
 ## 2. Rules
 
@@ -26,7 +26,7 @@ These come from the design language and from corrections made while porting. Tre
 9. Body text stays at 4.5:1 or better over the brightest wallpaper spot. The default glass opacity (80%) is a floor. A user setting may make glass more solid, never thinner.
 10. Keyboard focus is a solid 2px `#7fb4d8` ring on every focusable control.
 11. Severity colors survive on glass. Alerts keep a tinted fill and a colored border.
-12. Layout and spacing are measured, not eyeballed. Use the values in section 6.
+12. Measure layout and spacing instead of judging by eye. Use the values in section 6.
 
 ## 3. Color
 
@@ -133,7 +133,7 @@ Everything is generated from `build/tokens.py` so no number is typed twice.
 
 **Window chrome.** Klassy provides the decoration. A window with its own toolbar (Dolphin, for example) gets a compact titlebar, about 32px, 12px side padding, title left-aligned, using the same glass tint and opacity as the toolbar and no separator line, so titlebar and toolbar read as one surface. The 52px header only applies to a standalone header. A 52px titlebar above a toolbar produces two stacked bands and was rejected.
 
-**Blur.** Better Blur DX at strength 8, saturation 135%, noise 0. The default was 150% saturation with grain, which made the panel read purple. KWin has no pixel radius setting, so strength approximates T3's 22px by measurement, not by value. Windows that must blur are listed by rule. Spectacle's editor is included. Its capture overlay is deliberately excluded so the screenshot stays sharp.
+**Blur.** Better Blur DX at strength 8, saturation 135%, noise 0. The default was 150% saturation with grain, which made the panel read purple. KWin has no pixel radius setting, so strength approximates T3's 22px by measurement, not by value. Windows that must blur are listed by rule. Spectacle's editor is included. Its capture overlay is excluded so the screenshot stays sharp.
 
 **Taskbar indicators.** Closed: no indicator. Running: ice-blue underline. Minimized: thin muted underline. Active: bright underline and a filled background. An earlier version made running and minimized fully transparent, so open apps were indistinguishable from launchers.
 
