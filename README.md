@@ -1,48 +1,57 @@
-# Frostline
+<div align="center">
 
-A dark, frosted-glass theme. It ships for T3 Code (`t3/`) and KDE Plasma (`build/` generates it), and the design language in [frostline-design-language.md](frostline-design-language.md) is shared by both.
+<img src="docs/img/hero.svg" alt="Frostline: a dark glass theme for T3 Code and KDE Plasma, over a pixel-art snowy sunset." width="100%">
 
-Full write-up and rules: [docs/design-guidelines.md](docs/design-guidelines.md).
+**[Website](https://sunryze-git.github.io/frostline/)** · **[Design guidelines](docs/design-guidelines.md)** · **[Design language](frostline-design-language.md)** · **[KDE setup](docs/kde.md)**
 
-## T3 Code
-`t3/frostline.json` is the built theme and `t3/frostline.png` is its background. Copy both to `~/.t3/userdata/themes/`.
+</div>
 
-## KDE
-Design source: [frostline-design-language.md](frostline-design-language.md). Shared colors and geometry live in `build/tokens.py`. The generators also contain toolkit-specific adjustments.
+Frostline is a dark glass design language: translucent blue-black panels with real backdrop blur, floating over a fixed pixel-art snowy sunset. It started as a theme for T3 Code and was ported to KDE Plasma so the whole desktop looks the same. The cold, blue-grey interface sits against a warm sunset, and ice blue `#7fb4d8` is the only saturated UI color.
 
-## Rebuild
-Run from `build/`, in this order (each is idempotent):
+## Install
 
-    python3 -I build_colors.py     # color scheme, Konsole scheme, wallpaper package (integer-scaled 320x180 pixel art)
-    python3 -I build_plasma.py     # Plasma theme: panel, popups, tooltips, widget cards, task buttons
-    python3 -I build_kvantum.py    # Qt widget style (Kvantum SVG + kvconfig)
-    python3 -I build_gtk.py        # gtk-3.0 / gtk-4.0 gtk.css
-    python3 -I build_cursor.py     # requires installed Catppuccin Mocha Sapphire, PyGObject, librsvg and pycairo
-    python3 -I build_system.py     # global theme package, splash, Konsole profile, kdeglobals/kwinrc/etc. via kwriteconfig6
-    sudo python3 -I install_login.py --apply   # login screen assets + greeter config (root)
+**T3 Code.** Copy [`t3/frostline.json`](t3/frostline.json) and [`t3/frostline.png`](t3/frostline.png) into `~/.t3/userdata/themes/`, then select Frostline in settings.
 
-`stylegallery/` is a Qt Widgets program that renders every control with a given style (`gallery -style kvantum out.png`), and `preview.py` composites a grab over the blurred wallpaper. Use them to check style work by pixels.
+**KDE Plasma.** Run the generators in [`build/`](build/). The steps, install locations and limits are in [docs/kde.md](docs/kde.md).
 
-## What is installed where
-- `~/.local/share/color-schemes/Frostline.colors`, `~/.local/share/plasma/desktoptheme/Frostline`, `~/.local/share/plasma/look-and-feel/org.frostline.theme`, `~/.local/share/wallpapers/Frostline`
-- `~/.config/Kvantum/Frostline` (selected in `~/.config/Kvantum/kvantum.kvconfig`)
-- Klassy window decoration settings in `~/.config/klassy/klassyrc`; blur in `~/.config/kwinrc` (`[Effect-better-blur-dx]`)
-- Login: `/usr/local/share/{plasma,wallpapers,color-schemes}`, greeter config in `/var/lib/plasmalogin/.config` (originals saved as `*.pre-frostline`)
+## Palette
 
-## Refinement and recovery
+<img src="docs/img/palette.svg" alt="Frostline palette: accent #7fb4d8, text #e8ecf2, canvas #141824, chrome #10131c, surface #161b26, glass tints #0c101a, #0e141e and #121622, border #7d889f, code #0a0c12, and error, warning and success colors." width="100%">
 
-The original backup is in `backup-2026-12-18`. The pre-refinement archives in `backup-refinement-20261218` are relative to the home directory. Inspect with `tar tzf` before restoring individual files. The first archive covers the theme sources, Kvantum, GTK CSS, Plasma style, cursor selection and KWin settings. The second covers GTK settings and global theme defaults. After restoring, reselect the previous cursor with `plasma-apply-cursortheme catppuccin-mocha-sapphire-cursors` and reopen apps.
+Every color is a named role. If a state needs a color, it uses one of these. The full table with usage is in the [design language](frostline-design-language.md#palette).
 
-The greeter uses the system copies under `/usr/local/share`. Its wallpaper override is `/etc/plasmalogin.conf.d/80-frostline.conf`. Remove that override to revert to the inherited wallpaper. The greeter's existing config files were backed up with the suffix `.before-refinement`. Leave the older `.pre-frostline` backup intact.
+## Glass tiers
 
-## Verified
+<img src="docs/img/tiers.svg" alt="The five Frostline surface tiers over the blurred wallpaper: frame, card, control, popup and inset, each with its tint, alpha, edge and radius." width="100%">
 
-- Qt Widgets with Kvantum and IBM Plex Sans 10.5pt produced 28px buttons, inputs, lists and trees. The gallery showed a solid 2px accent focus ring and translucent list backgrounds. The menu measured 60 by 104px for three actions and a separator.
-- GTK 3 and 4 test widgets measured 28px for buttons, entries and rows, 30 by 18px for switches, and 52px for a standalone header. Application overrides may differ.
-- Better Blur DX 2.6 uses strength 8, saturation 135 and zero noise. Its dual Kawase filter approximates the T3 blur. The radius is not a CSS pixel setting.
-- The cursor uses recolored Catppuccin Volantes geometry and hotspots. Copyright and license files ship with the theme.
-- The Plasma Login Manager assets match the desktop copies. The live greeter still needs a visual check at the next login.
+All blurred tiers use `blur(22px) saturate(1.35)`, a 1px edge and an inset top highlight. There are no outer shadows. A surface nested inside glass is an inset: a fill and an edge, no blur.
 
-## Limits
+## States and shape
 
-Qt Quick, applications with their own chrome, and sandboxed applications may ignore the widget theme. A native decoration stays compact above an existing toolbar. The floating Plasma panel keeps rounded corners. The compositor blurs whatever is behind a window, which can differ from T3's fixed wallpaper. Reopen existing applications to load updated styles.
+<img src="docs/img/states.svg" alt="Frostline states: hover 8% white, pressed 13% white, selected 20% ice blue, selected and hovered 26% ice blue, disabled transparent, a 2px ice-blue focus ring, and the four severity alerts." width="100%">
+
+One state policy applies to every list item. Radii come from a closed scale: 0 for frames, 4px for cards, 3px for controls, 2px for the smallest parts.
+
+## Rules in one list
+
+1. Glass, not flat. Every surface is a translucent tint over blurred wallpaper.
+2. One blur per stack. Nested surfaces get no blur.
+3. No outer drop shadows.
+4. Strong dividers between frame regions, faint seams inside one surface.
+5. Hover, press and selection are translucent overlays.
+6. Keyboard focus is a solid 2px ice-blue ring.
+7. Body text keeps 4.5:1 contrast over the brightest wallpaper spot. Glass may get more solid, never thinner.
+8. A rule applies to a whole class of surface. No one-off patches.
+
+The reasoning, the T3 Code and KDE implementations, and a review checklist are in [docs/design-guidelines.md](docs/design-guidelines.md).
+
+## Repository
+
+| Path | Contents |
+| --- | --- |
+| `t3/` | The built T3 Code theme and its wallpaper |
+| `build/` | KDE generators, `tokens.py`, and `build_repo_art.py` for the images in this README |
+| `docs/` | Design guidelines, KDE setup, plans, and the [GitHub Pages site](https://sunryze-git.github.io/frostline/) |
+| `frostline-design-language.md` | The spec: palette, tiers, states, type, wallpaper |
+
+The images above are generated, not drawn. Each one embeds the wallpaper and its own font subsets, and draws the glass the way the theme defines it. Regenerate them with `python3 -I build/build_repo_art.py`.

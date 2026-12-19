@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostline</title>
+<meta name="description" content="Frostline, a dark frosted-glass theme for T3 Code and KDE Plasma.">
+<meta property="og:title" content="Frostline">
+<meta property="og:description" content="A dark glass theme for T3 Code and KDE Plasma.">
+<meta property="og:image" content="https://sunryze-git.github.io/frostline/img/social.png">
+<meta name="theme-color" content="#0c101a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="frame">
+  <span class="brand">Frostline</span>
+  <a class="link opt" href="#rules">Rules</a>
+  <a class="link opt" href="#palette">Palette</a>
+  <a class="link opt" href="#glass">Glass</a>
+  <a class="link" href="https://github.com/sunryze-git/frostline">GitHub</a>
+</header>
+
+<main>
+  <section class="card hero">
+    <h1>Frostline</h1>
+    <p class="lead">A dark glass theme for T3 Code and KDE Plasma. Translucent blue-black panels, real backdrop blur, a pixel-art snowy sunset behind them.</p>
+    <div class="row">
+      <a class="btn sel" href="https://github.com/sunryze-git/frostline/blob/main/t3/frostline.json">T3 Code theme</a>
+      <a class="btn" href="https://github.com/sunryze-git/frostline/tree/main/build">KDE generators</a>
+      <a class="btn" href="https://github.com/sunryze-git/frostline/blob/main/docs/design-guidelines.md">Design guidelines</a>
+      <a class="btn" href="https://github.com/sunryze-git/frostline">Source</a>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card pad">
+      <h2>T3 Code</h2>
+      <p>One JSON file and a wallpaper. Copy <code>frostline.json</code> and <code>frostline.png</code> to <code>~/.t3/userdata/themes/</code>, then pick Frostline in settings.</p>
+    </div>
+    <div class="card pad">
+      <h2>KDE Plasma</h2>
+      <p>Generated from one token file: color scheme, Plasma theme, Kvantum and GTK styles, cursor, Konsole, login screen and the wallpaper at an integer scale.</p>
+    </div>
+  </section>
+
+  <section class="card" id="rules">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li><b>Glass, not flat.</b> Every surface is a translucent tint over blurred wallpaper. Opaque panels are a defect.</li>
+      <li><b>One blur per stack.</b> Surfaces nested in glass get a fill and an edge, no blur.</li>
+      <li><b>No outer shadows.</b> Depth comes from blur, a 1px edge and an inset top highlight.</li>
+      <li><b>Small flat radii.</b> 0 for frames, 4px for cards, 3px for controls, 2px for the smallest parts. Nothing else.</li>
+      <li><b>Translucent states.</b> Hover, press and selection are tinted overlays, never opaque blocks.</li>
+      <li><b>Cold chrome, warm scene.</b> Ice blue is the only saturated UI color.</li>
+      <li><b>Readable.</b> Body text holds 4.5:1 over the brightest wallpaper spot. Glass may get more solid, never thinner.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="palette">
+    <h2>Palette</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chipc" style="background:#7fb4d8"></div><span class="n">accent</span><span class="h">#7fb4d8</span></div>
+      <div class="sw"><div class="chipc" style="background:#9cc6e3"></div><span class="n">accent hover</span><span class="h">#9cc6e3</span></div>
+      <div class="sw"><div class="chipc" style="background:#e8ecf2"></div><span class="n">text</span><span class="h">#e8ecf2</span></div>
+      <div class="sw"><div class="chipc" style="background:#cdd4df"></div><span class="n">muted</span><span class="h">#cdd4df</span></div>
+      <div class="sw"><div class="chipc" style="background:#a5aebd"></div><span class="n">placeholder</span><span class="h">#a5aebd</span></div>
+      <div class="sw"><div class="chipc" style="background:#141824"></div><span class="n">canvas</span><span class="h">#141824</span></div>
+      <div class="sw"><div class="chipc" style="background:#10131c"></div><span class="n">chrome</span><span class="h">#10131c</span></div>
+      <div class="sw"><div class="chipc" style="background:#161b26"></div><span class="n">surface</span><span class="h">#161b26</span></div>
+      <div class="sw"><div class="chipc" style="background:#1c2230"></div><span class="n">raised</span><span class="h">#1c2230</span></div>
+      <div class="sw"><div class="chipc" style="background:#1a2030"></div><span class="n">overlay</span><span class="h">#1a2030</span></div>
+      <div class="sw"><div class="chipc" style="background:#0c101a"></div><span class="n">frame tint</span><span class="h">#0c101a</span></div>
+      <div class="sw"><div class="chipc" style="background:#0e141e"></div><span class="n">card tint</span><span class="h">#0e141e</span></div>
+      <div class="sw"><div class="chipc" style="background:#121622"></div><span class="n">popup tint</span><span class="h">#121622</span></div>
+      <div class="sw"><div class="chipc" style="background:#7d889f"></div><span class="n">border</span><span class="h">#7d889f</span></div>
+      <div class="sw"><div class="chipc" style="background:#0a0c12"></div><span class="n">code</span><span class="h">#0a0c12</span></div>
+      <div class="sw"><div class="chipc" style="background:#ec9494"></div><span class="n">error</span><span class="h">#ec9494</span></div>
+      <div class="sw"><div class="chipc" style="background:#ecc684"></div><span class="n">warning</span><span class="h">#ecc684</span></div>
+      <div class="sw"><div class="chipc" style="background:#8fd0a9"></div><span class="n">success</span><span class="h">#8fd0a9</span></div>
+    </div>
+  </section>
+
+  <section id="glass" class="grid" style="gap:12px">
+    <div class="card pad">
+      <h2>Glass tiers</h2>
+      <p>Live surfaces, each directly over the wallpaper. Everything on this page uses them.</p>
+    </div>
+    <div class="grid g3" style="gap:16px">
+      <div class="tier frame"><h3>Frame</h3><p>sidebar, header</p><span class="mono">tint #0c101a</span><span class="mono">edge .40 one side</span><span class="mono">radius 0</span></div>
+      <div class="tier card"><h3>Card</h3><p>messages, composer</p><span class="mono">tint #0e141e</span><span class="mono">edge .16</span><span class="mono">radius 4</span></div>
+      <div class="tier popup"><h3>Popup</h3><p>menus, dialogs</p><span class="mono">tint #121622</span><span class="mono">edge .16</span><span class="mono">radius 4</span></div>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card pad">
+      <h2>States</h2>
+      <p>One policy for every list item.</p>
+      <div class="inset menu">
+        <div>Default</div>
+        <div class="hov">Hover <span class="mono">.08</span></div>
+        <div class="prs">Pressed <span class="mono">.13</span></div>
+        <div class="sel">Selected <span class="mono">.20</span></div>
+        <div class="selh">Selected, hovered <span class="mono">.26</span></div>
+        <div class="dis">Disabled</div>
+      </div>
+    </div>
+    <div class="card pad">
+      <h2>Controls and alerts</h2>
+      <div class="row" style="margin:8px 0 12px">
+        <button class="btn">Button</button>
+        <button class="btn sel">Selected</button>
+        <span class="switch"></span><span class="switch on"></span>
+      </div>
+      <div class="grid" style="gap:8px">
+        <div class="alert err"><b>Error</b>Tinted fill, colored border.</div>
+        <div class="alert warn"><b>Warning</b>Severity survives on glass.</div>
+        <div class="alert ok"><b>Success</b>Same radius, same edge.</div>
+        <div class="alert info"><b>Info</b>Accent at the selected fill.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="type">
+    <h2>Type and size</h2>
+    <p>IBM Plex Sans for UI, Maple Mono NF for code. Body is 14px on a 20px line, secondary text 12px on 16px. Standard controls are 28px tall with 9px side padding, compact controls 24px. Switches are 30 by 18px with a 14px thumb.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/sunryze-git/frostline">github.com/sunryze-git/frostline</a></p>
+</footer>
+</body>
+</html>
